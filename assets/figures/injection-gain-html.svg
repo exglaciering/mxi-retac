@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="468" viewBox="0 0 760 468">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="91" y1="29" x2="121" y2="29" stroke="#6854CF" stroke-width="4"/>
+<text x="130" y="36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="start">Lift Can</text>
+<line x1="323" y1="29" x2="353" y2="29" stroke="#FF6533" stroke-width="4"/>
+<text x="362" y="36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="start">Insert Tube</text>
+<line x1="521" y1="29" x2="551" y2="29" stroke="#8D98AA" stroke-width="4"/>
+<text x="560" y="36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="start">6-task mean</text>
+<text x="29" y="78" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="start">SR (%)</text>
+<line x1="80" y1="380" x2="735" y2="380" stroke="#E1E5EC" stroke-width="1.2"/>
+<text x="65" y="387" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="end">60</text>
+<line x1="80" y1="310" x2="735" y2="310" stroke="#E1E5EC" stroke-width="1.2"/>
+<text x="65" y="317" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="end">70</text>
+<line x1="80" y1="240" x2="735" y2="240" stroke="#E1E5EC" stroke-width="1.2"/>
+<text x="65" y="247" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="end">80</text>
+<line x1="80" y1="170" x2="735" y2="170" stroke="#E1E5EC" stroke-width="1.2"/>
+<text x="65" y="177" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="end">90</text>
+<line x1="80" y1="100" x2="735" y2="100" stroke="#E1E5EC" stroke-width="1.2"/>
+<text x="65" y="107" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="end">100</text>
+<line x1="507" y1="86" x2="507" y2="387" stroke="#D5DBE4" stroke-width="1.5"/>
+<polyline points="91,289.0 185,254.0 279,240.0 373,219.0 467,254.0" fill="none" stroke="#6854CF" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="91" cy="289.0" r="8" fill="#6854CF" stroke="white" stroke-width="3"/>
+<circle cx="185" cy="254.0" r="8" fill="#6854CF" stroke="white" stroke-width="3"/>
+<circle cx="279" cy="240.0" r="8" fill="#6854CF" stroke="white" stroke-width="3"/>
+<circle cx="373" cy="219.0" r="8" fill="#6854CF" stroke="white" stroke-width="3"/>
+<circle cx="467" cy="254.0" r="8" fill="#6854CF" stroke="white" stroke-width="3"/>
+<rect x="552" y="317.0" width="14" height="14" fill="white" stroke="#6854CF" stroke-width="3"/>
+<text x="575" y="331.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#253247" text-anchor="start">68.0</text>
+<path d="M 666 215.0 l 11 11 -11 11 -11 -11 Z" fill="#6854CF" stroke="white" stroke-width="2"/>
+<text x="682" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#253247" text-anchor="start">82.0</text>
+<polyline points="91,219.0 185,254.0 279,170.0 373,240.0 467,219.0" fill="none" stroke="#FF6533" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="91" cy="219.0" r="8" fill="#FF6533" stroke="white" stroke-width="3"/>
+<circle cx="185" cy="254.0" r="8" fill="#FF6533" stroke="white" stroke-width="3"/>
+<circle cx="279" cy="170.0" r="8" fill="#FF6533" stroke="white" stroke-width="3"/>
+<circle cx="373" cy="240.0" r="8" fill="#FF6533" stroke="white" stroke-width="3"/>
+<circle cx="467" cy="219.0" r="8" fill="#FF6533" stroke="white" stroke-width="3"/>
+<rect x="552" y="268.0" width="14" height="14" fill="white" stroke="#FF6533" stroke-width="3"/>
+<text x="575" y="282.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#253247" text-anchor="start">75.0</text>
+<path d="M 666 159.0 l 11 11 -11 11 -11 -11 Z" fill="#FF6533" stroke="white" stroke-width="2"/>
+<text x="682" y="177.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#253247" text-anchor="start">90.0</text>
+<polyline points="91,203.59999999999997 185,231.59999999999997 279,205.0 373,206.40000000000003 467,241.40000000000003" fill="none" stroke="#8D98AA" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="91" cy="203.59999999999997" r="8" fill="#8D98AA" stroke="white" stroke-width="3"/>
+<circle cx="185" cy="231.59999999999997" r="8" fill="#8D98AA" stroke="white" stroke-width="3"/>
+<circle cx="279" cy="205.0" r="8" fill="#8D98AA" stroke="white" stroke-width="3"/>
+<circle cx="373" cy="206.40000000000003" r="8" fill="#8D98AA" stroke="white" stroke-width="3"/>
+<circle cx="467" cy="241.40000000000003" r="8" fill="#8D98AA" stroke="white" stroke-width="3"/>
+<rect x="552" y="231.59999999999997" width="14" height="14" fill="white" stroke="#8D98AA" stroke-width="3"/>
+<text x="575" y="245.59999999999997" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#253247" text-anchor="start">80.2</text>
+<path d="M 666 174.40000000000003 l 11 11 -11 11 -11 -11 Z" fill="#8D98AA" stroke="white" stroke-width="2"/>
+<text x="682" y="192.40000000000003" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#253247" text-anchor="start">87.8</text>
+<text x="91" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="middle">0.5</text>
+<text x="185" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="middle">0.75</text>
+<text x="279" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="middle">1</text>
+<text x="373" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="middle">1.25</text>
+<text x="467" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#596579" text-anchor="middle">1.5</text>
+<text x="559" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#253247" text-anchor="middle">TSB</text>
+<text x="666" y="416" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#253247" text-anchor="middle">ReTac</text>
+<text x="279" y="449" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="middle">TSB + RD · Δk = 5</text>
+<text x="559" y="449" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="middle">Fixed</text>
+<text x="666" y="449" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="normal" fill="#596579" text-anchor="middle">Adaptive</text>
+</svg>

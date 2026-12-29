@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090F">
+  <title>MXI-ReTac · Reliability-Aware Visuotactile Manipulation</title>
+  <meta name="description" content="Explore MXI-ReTac through side-by-side real-world and Real2Sim demonstrations, fingertip contact signals, an interactive AVE schematic and benchmark results.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23e2e8f0' stroke-width='6' stroke-linecap='round' stroke-dasharray='0 10' d='M5 5h21M5 15h21M5 25h21'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 5h5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <a class="brand" href="#hero">MXI-ReTac</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#real-world">Real-World</a>
+    <a href="#real2sim">Real2Sim</a>
+    <a href="#ave-lab">AVE</a>
+    <a href="#citation">Cite</a>
+  </nav>
+  <a class="btn arxiv" href="https://arxiv.org/abs/2611.37034v2" target="_blank" rel="noopener">arXiv v2 <svg><use href="#out"/></svg></a>
+  <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav id="rail" aria-label="Page progress"></nav>
+
+<main>
+<section id="hero" aria-labelledby="title">
+  <div class="wall" aria-hidden="true">
+    <div><video autoplay muted loop playsinline poster="assets/posters/hero-1-mahjong.jpg" src="assets/videos/hero-1-mahjong.mp4"></video></div>
+    <div><video autoplay muted loop playsinline poster="assets/posters/hero-2-chip.jpg" src="assets/videos/hero-2-chip.mp4"></video></div>
+    <div><video autoplay muted loop playsinline poster="assets/posters/hero-3-cap.jpg" src="assets/videos/hero-3-cap.mp4"></video></div>
+    <div><video autoplay muted loop playsinline poster="assets/posters/hero-4-cylinder.jpg" src="assets/videos/hero-4-cylinder.mp4"></video></div>
+  </div>
+  <canvas id="gel" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 id="title">MXI-ReTac</h1>
+    <p class="subtitle">When to Intervene and How to Correct<br> in Contact-Rich Visuotactile Manipulation</p>
+    <div class="authors">
+      <div><span>Wen Xiao<sup>1,2</sup></span> <span>Shihao Zhou<sup>1</sup></span> <span>Jian Qiao<sup>1</sup></span> <span>Wenyuan Sheng<sup>1</sup></span> <span>Feng Yan<sup>1</sup></span></div>
+      <div><span>Jialong Peng<sup>1</sup></span> <span>Yuxin Liu<sup>2</sup></span> <span>Haozheng Wang<sup>1</sup></span> <span>Lin Ma<sup>1*</sup></span> <span>Chao Yang<sup>1*</sup></span></div>
+    </div>
+    <div class="affiliations"><span>¹ 1011.ai</span> <span>² Central South University</span> <span>* Corresponding authors</span></div>
+    <div class="actions">
+      <a class="btn primary" href="https://arxiv.org/abs/2611.37034v2" target="_blank" rel="noopener">arXiv v2 <svg><use href="#out"/></svg></a>
+      <a class="btn" href="https://arxiv.org/pdf/2611.37034v2" target="_blank" rel="noopener"><svg><use href="#paper"/></svg> PDF</a>
+      <a class="btn" href="#real-world"><svg><use href="#play"/></svg> Demos</a>
+      <a class="btn" href="#citation">BibTeX</a>
+    </div>
+  </div>
+  <div class="kpis">
+    <div><strong>87.8<small>%</small></strong>UniVTAC mean success</div>
+    <div><strong>68.0<small>%</small></strong>Real-world mean success</div>
+    <div><strong>85.0<small>%</small></strong>Find Red Dragon</div>
+    <div><strong>8.32<small>ms</small></strong>Tactile correction</div>
+  </div>
+  <button id="motion" aria-label="Pause background videos"><svg><use href="#pause"/></svg></button>
+</section>
+
+<section class="wrap" id="method">
+  <h2>ReTac uses vision and touch to decide when and how to correct a movement.</h2>
+  <details class="abstract"><summary>Abstract</summary><p>Tactile signals have been widely studied for improving vision-language-action (VLA) policies. However, when and how to apply tactile corrections during action-chunk execution remain underexplored. We first build <strong>Tactile Simple Baseline</strong> from existing designs as a reference policy with both tactile history and within-chunk residual feedback. To address how to correct, we extract correction targets from disagreements between overlapping successive plans without additional data collection. From these targets, <strong>Replanning-Disagreement Distillation (RD)</strong> trains a lightweight head for execution-time residual correction. To address when to correct, we integrate this head into <strong>ReTac</strong>, a reliability-aware visuotactile policy. During planning, its <strong>Action Validity Expert (AVE)</strong> weights visual and tactile attention by observation reliability. During execution, AVE chooses among keeping the plan, applying residual corrections, and replanning early, while continuously adjusting residual strength. Across nine simulated tasks, ReTac achieves mean success rates of 87.8% on six UniVTAC tasks and 64.2% on three OpenViTac tasks. In zero-shot cross-embodiment transfer without target fine-tuning, it reaches 66.0% across arms and 77.7% across grippers. Finally, it averages 68.0% across five real-world UMI tasks.</p></details>
+  <div class="panel">
+    <div id="fig-tabs" class="tabs" role="group" aria-label="Method figures"></div>
+    <div id="architecture"></div>
+  </div>
+</section>
+
+<section class="wrap" id="results">
+  <h2>Benchmark results</h2>
+  <div class="panel">
+    <div class="tabs" id="bench-tabs" role="group" aria-label="Benchmarks"></div>
+    <div id="benchmark"></div>
+  </div>
+  <div class="line gallery-head">
+    <h3>Simulation replays</h3>
+    <div id="rollout-filters" class="tabs" role="group" aria-label="Filter replays"></div>
+  </div>
+  <div id="rollouts" class="gallery"></div>
+</section>
+
+<section class="wrap" id="real-world">
+  <h2>Real-World</h2>
+  <div class="panel">
+    <div id="tasks" class="tabs" role="group" aria-label="Task"></div>
+    <div class="task-stage">
+      <div class="player" id="task-player">
+        <video muted playsinline preload="metadata" id="task-video" aria-label="Real robot"></video>
+      </div>
+      <aside class="task-reference">
+        <figure>
+          <img id="task-peak" alt="">
+          <figcaption>Peak contact<small id="peak-label"></small></figcaption>
+        </figure>
+        <div id="speeds" class="tabs" role="group" aria-label="Playback speed"></div>
+      </aside>
+    </div>
+    <div class="matched" id="task-results">
+      <h4>Success rate · 20 trials</h4>
+      <div id="task-bars"></div>
+    </div>
+    <div id="real-table"></div>
+  </div>
+  <div class="specs"><span>Tianji Marvin M6-CCS</span><span>Xense XTac UMI G1</span><span>120 Hz GS-PS</span><span>50 Hz Sync</span></div>
+</section>
+
+<section class="wrap" id="real2sim">
+  <h2>Real2Sim</h2>
+  <p>Side-by-side real robot and simulation with matched fingertip tactile feedback.</p>
+  <div id="sim-gallery" class="gallery grid two"></div>
+</section>
+
+<section class="wrap" id="ave-lab">
+  <h2>AVE Console</h2>
+  <div class="panel console">
+    <div id="presets" class="tabs" role="group" aria-label="Contact scenario"></div>
+    <div class="modules">
+      <div class="controls">
+        <small>Sensory inputs</small>
+        <label>Vision reliability <output for="vision"></output><input type="range" id="vision" min="0" max="100" value="18"></label>
+        <label>Slip <output for="slip"></output><input type="range" id="slip" min="0" max="100" value="62"></label>
+      </div>
+      <div class="touch">
+        <small>GS-PS · |Iₜ − I<sub>ref</sub>|</small>
+        <img id="contact-sample" src="assets/figures/tactile-mahjong.png" alt="Red Dragon tile imprint on fingertip L1">
+        <span id="sample-label"></span>
+      </div>
+      <div class="attention">
+        <small>Plan AVE · Attention</small>
+        <div class="line"><span>Vision</span><span>Touch</span></div>
+        <div id="weights"><div id="share"></div></div>
+        <div class="line" id="weight-text"></div>
+      </div>
+    </div>
+    <div class="trace">
+      <div class="line">
+        <small>Exec AVE · 50 steps</small>
+        <div class="legend"><span>Target</span><span>Open loop</span><span>ReTac</span></div>
+        <button id="run" class="btn"></button>
+      </div>
+      <canvas id="trajectory" role="img" aria-label="Illustrative motion with decisions every five steps. K means keep, C correct and R replan."></canvas>
+      <div class="decision">
+        <strong id="op"></strong><span id="step"></span>
+        <div class="energy"><div></div></div><span id="gain"></span>
+      </div>
+    </div>
+  </div>
+  <p class="note">Interactive schematic · Real GS-PS stills from Fig. 4</p>
+</section>
+
+<section class="wrap" id="citation" aria-label="Citation">
+  <a id="tilt" href="https://arxiv.org/pdf/2611.37034v2" target="_blank" rel="noopener"><img loading="lazy" src="assets/paper/cover-hd.jpg" alt="Open the MXI-ReTac paper PDF"></a>
+  <div class="terminal panel">
+    <div class="line"><h2>MXI-ReTac.bib</h2><button id="copy" class="btn" aria-live="polite">Copy BibTeX</button></div>
+    <pre id="bib">@article{xiao2026mxiretac,
+  title   = {{MXI-ReTac}: When to Intervene and How to Correct in Contact-Rich Visuotactile Manipulation},
+  author  = {Xiao, Wen and Zhou, Shihao and Qiao, Jian and Sheng, Wenyuan and Yan, Feng and Peng, Jialong and Liu, Yuxin and Wang, Haozheng and Ma, Lin and Yang, Chao},
+  journal = {arXiv preprint arXiv:2611.37034},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2611.37034v2}
+}</pre>
+  </div>
+</section>
+</main>
+<footer><a href="#hero">MXI-ReTac ↑</a><a href="https://arxiv.org/abs/2611.37034v2" target="_blank" rel="noopener">arXiv:2611.37034v2 ↗</a></footer>
+<dialog id="lightbox" aria-labelledby="caption">
+  <div class="line"><strong id="caption"></strong><div class="tabs" id="zoom"></div><button id="close" aria-label="Close image">×</button></div>
+  <div id="viewer"><img alt=""></div>
+</dialog>
+</body>
+</html>
